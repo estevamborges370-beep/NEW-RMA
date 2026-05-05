@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RMA PRO IA Diagnóstico Avançado</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#f1f5f9}
+header{
+background:#0f172a;
+color:#fff;
+padding:20px;
+text-align:center;
+font-size:28px;
+font-weight:bold;
+}
+.container{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+.card{
+background:#fff;
+padding:20px;
+border-radius:14px;
+box-shadow:0 6px 12px rgba(0,0,0,.08);
+margin-bottom:20px;
+}
+textarea{
+width:100%;
+padding:12px;
+border:1px solid #cbd5e1;
+border-radius:8px;
+margin-top:10px;
+margin-bottom:10px;
+font-size:15px;
+}
+button{
+padding:12px 18px;
+border:none;
+background:#2563eb;
+color:#fff;
+border-radius:8px;
+cursor:pointer;
+font-size:15px;
+}
+button:hover{background:#1d4ed8}
+.resultado{
+background:#eff6ff;
+padding:15px;
+border-radius:10px;
+margin-top:15px;
+line-height:1.8;
+}
+.user{font-weight:bold;color:#1d4ed8}
+.bot{font-weight:bold;color:#166534}
+footer{
+text-align:center;
+padding:20px;
+color:#64748b;
+}
+</style>
+</head>
+
+<body>
+
+<header>RMA PRO IA - Diagnóstico Avançado</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>Mensagem do Cliente</h2>
+
+<textarea id="mensagem" rows="5" placeholder="Em que posso ajudar?"></textarea>
+
+<button onclick="resolver()">Diagnosticar Problema</button>
+
+<div id="saida"></div>
+
+</div>
+
+</div>
+
+<footer>RMA PRO Inteligência Técnica</footer>
+
+<script>
+
+function resolver(){
+
+let t = document.getElementById("mensagem").value.toLowerCase();
+let r = "";
+
+if(t.includes("não abre") || t.includes("nao abre") || t.includes("não liga")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• Fonte avariada<br>
+• Motherboard danificada<br>
+• Botão power com defeito<br>
+• Cabo energia solto<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Testar outra tomada.<br>
+2. Trocar cabo energia.<br>
+3. Testar outra fonte.<br>
+4. Reset BIOS.<br>
+5. Testar motherboard.<br>
+6. Verificar curto-circuito interno.<br><br>
+
+💰 Reparo comum: troca de fonte ou motherboard.
+`;
+
+}
+
+else if(t.includes("bloqueia") || t.includes("trava") || t.includes("congela")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• Memória RAM com erro<br>
+• Disco rígido lento<br>
+• Temperatura alta<br>
+• Vírus<br>
+• Windows corrompido<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Limpeza interna.<br>
+2. Testar memória RAM.<br>
+3. Trocar HDD por SSD.<br>
+4. Limpar vírus.<br>
+5. Formatar Windows.<br>
+6. Trocar pasta térmica.<br>
+7. Atualizar drivers.<br><br>
+
+💰 Reparo comum: SSD + formatação.
+`;
+
+}
+
+else if(t.includes("lento")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• HDD antigo<br>
+• Pouca RAM<br>
+• Muitos programas<br>
+• Vírus<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Instalar SSD.<br>
+2. Aumentar RAM.<br>
+3. Formatar sistema.<br>
+4. Limpar programas arranque.<br>
+5. Antivírus completo.<br><br>
+
+💰 Upgrade recomendado: SSD.
+`;
+
+}
+
+else if(t.includes("reinicia")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• Fonte fraca<br>
+• CPU aquecer<br>
+• RAM defeituosa<br>
+• Erro Windows<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Limpar cooler.<br>
+2. Trocar pasta térmica.<br>
+3. Testar fonte.<br>
+4. Testar RAM.<br>
+5. Reparar Windows.<br>
+`;
+
+}
+
+else if(t.includes("sem imagem")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• RAM solta<br>
+• Placa gráfica avariada<br>
+• Cabo HDMI danificado<br>
+• Monitor avariado<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Limpar RAM.<br>
+2. Testar outro monitor.<br>
+3. Trocar cabo HDMI.<br>
+4. Testar gráfica.<br>
+5. Reset BIOS.<br>
+`;
+
+}
+
+else if(t.includes("wifi") || t.includes("internet")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• Driver rede<br>
+• Router bloqueado<br>
+• DNS errado<br>
+• Cabo solto<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Reiniciar router.<br>
+2. Atualizar driver.<br>
+3. Configurar DNS Google.<br>
+4. Testar cabo rede.<br>
+5. Reset adaptador rede.<br>
+`;
+
+}
+
+else if(t.includes("teclado")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• Teclado avariado<br>
+• Driver erro<br>
+• Porta USB danificada<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Testar outro teclado.<br>
+2. Atualizar driver.<br>
+3. Testar outra USB.<br>
+4. Limpar teclado.<br>
+`;
+
+}
+
+else if(t.includes("azul") || t.includes("blue screen")){
+
+r = `
+🔧 POSSÍVEIS PROBLEMAS:<br>
+• RAM erro<br>
+• SSD falhar<br>
+• Driver conflito<br><br>
+
+✅ SUGESTÕES DE REPARAÇÃO:<br>
+1. Testar memória RAM.<br>
+2. Reparar Windows.<br>
+3. Atualizar drivers.<br>
+4. Testar SSD.<br>
+5. Ver códigos erro BSOD.<br>
+`;
+
+}
+
+else{
+
+r = `
+⚠ Problema não reconhecido automaticamente.<br><br>
+
+✅ Sugestões Gerais:<br>
+1. Diagnóstico técnico completo.<br>
+2. Testar hardware.<br>
+3. Testar sistema operativo.<br>
+4. Backup dados cliente.<br>
+`;
+
+}
+
+document.getElementById("saida").innerHTML = `
+<div class="resultado">
+<div class="user">Cliente: ${t}</div><br>
+<div class="bot">Sistema IA:</div><br>
+${r}
+</div>
+`;
+
+}
+
+</script>
+
+</body>
+</html>
